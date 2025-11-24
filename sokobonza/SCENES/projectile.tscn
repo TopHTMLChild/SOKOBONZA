@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://drl2lp8qxdysl"]
+
+[ext_resource type="Texture2D" uid="uid://c7b5x16g1mkuj" path="res://icon.svg" id="1_4kai7"]
+[ext_resource type="Script" uid="uid://cstido03bw5b7" path="res://SCRIPTS/projectile.gd" id="1_qsyu0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qsyu0"]
+size = Vector2(109, 105.25)
+
+[node name="projectile" type="Node2D"]
+script = ExtResource("1_qsyu0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(4.0048027, 4.0048027, 0.16456057, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_4kai7")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D" groups=["projectile"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D"]
+shape = SubResource("RectangleShape2D_qsyu0")

@@ -1,0 +1,88 @@
+[gd_scene load_steps=7 format=3 uid="uid://dm48up4qjfb14"]
+
+[ext_resource type="Script" uid="uid://bgflse8gegb7g" path="res://SCRIPTS/generator.gd" id="1_c3bka"]
+[ext_resource type="Texture2D" uid="uid://c7b5x16g1mkuj" path="res://icon.svg" id="1_kui0v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kui0v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c3bka"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y6u3t"]
+size = Vector2(56, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ylgrt"]
+size = Vector2(18, 60)
+
+[node name="generator" type="CharacterBody2D"]
+script = ExtResource("1_c3bka")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_kui0v")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.012617188, 0.012617188, 0.012617188, 1)
+texture = ExtResource("1_kui0v")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -49.0
+offset_top = -49.0
+offset_right = 46.0
+offset_bottom = -26.0
+text = "GENERATOR"
+
+[node name="Area2D" type="Area2D" parent="."]
+scale = Vector2(0.95, 0.95)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+scale = Vector2(6.619458, 6.6261725)
+shape = SubResource("RectangleShape2D_c3bka")
+
+[node name="energizers" type="Node2D" parent="."]
+
+[node name="energizer_down" type="Area2D" parent="energizers" groups=["generator"]]
+position = Vector2(0, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="energizers/energizer_down"]
+position = Vector2(0, 47)
+shape = SubResource("RectangleShape2D_y6u3t")
+
+[node name="energizer_up" type="Area2D" parent="energizers" groups=["generator"]]
+position = Vector2(0, -64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="energizers/energizer_up"]
+position = Vector2(0, -47)
+shape = SubResource("RectangleShape2D_y6u3t")
+
+[node name="energizer_right" type="Area2D" parent="energizers" groups=["generator"]]
+position = Vector2(64, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="energizers/energizer_right"]
+position = Vector2(47, 0)
+shape = SubResource("RectangleShape2D_ylgrt")
+
+[node name="energizer_left" type="Area2D" parent="energizers" groups=["generator"]]
+position = Vector2(-64, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="energizers/energizer_left"]
+position = Vector2(-47, 0)
+shape = SubResource("RectangleShape2D_ylgrt")
+
+[node name="collision_sensors" type="Node2D" parent="."]
+
+[node name="raycast_down" type="RayCast2D" parent="collision_sensors"]
+target_position = Vector2(0, 100)
+collide_with_areas = true
+
+[node name="raycast_up" type="RayCast2D" parent="collision_sensors"]
+target_position = Vector2(0, -100)
+collide_with_areas = true
+
+[node name="raycast_right" type="RayCast2D" parent="collision_sensors"]
+target_position = Vector2(100, 0)
+collide_with_areas = true
+
+[node name="raycast_left" type="RayCast2D" parent="collision_sensors"]
+target_position = Vector2(-100, 0)
+collide_with_areas = true
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

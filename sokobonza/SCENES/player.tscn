@@ -1,0 +1,104 @@
+[gd_scene load_steps=8 format=3 uid="uid://dwogilaswsko0"]
+
+[ext_resource type="Script" uid="uid://t1gygyunxliq" path="res://SCRIPTS/player.gd" id="1_ai16o"]
+[ext_resource type="Texture2D" uid="uid://c7b5x16g1mkuj" path="res://icon.svg" id="2_o7tti"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b8es0"]
+radius = 53.0
+height = 106.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ai16o"]
+size = Vector2(56, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o7tti"]
+size = Vector2(18, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b8es0"]
+size = Vector2(56, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sr02u"]
+size = Vector2(18, 60)
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_ai16o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_b8es0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_o7tti")
+
+[node name="collision_sensors" type="Node2D" parent="."]
+
+[node name="raycast_down" type="RayCast2D" parent="collision_sensors"]
+target_position = Vector2(0, 125)
+
+[node name="raycast_up" type="RayCast2D" parent="collision_sensors"]
+position = Vector2(0, 1)
+target_position = Vector2(0, -125)
+
+[node name="raycast_right" type="RayCast2D" parent="collision_sensors"]
+target_position = Vector2(125, 0)
+
+[node name="raycast_left" type="RayCast2D" parent="collision_sensors"]
+target_position = Vector2(-125, 0)
+
+[node name="bumpers" type="Node2D" parent="."]
+
+[node name="bumper_down" type="Area2D" parent="bumpers" groups=["bum_down"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bumpers/bumper_down"]
+position = Vector2(0, 73)
+shape = SubResource("RectangleShape2D_ai16o")
+disabled = true
+
+[node name="bumper_up" type="Area2D" parent="bumpers" groups=["bum_up"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bumpers/bumper_up"]
+position = Vector2(0, -73)
+shape = SubResource("RectangleShape2D_ai16o")
+disabled = true
+
+[node name="bumper_right" type="Area2D" parent="bumpers" groups=["bum_right"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bumpers/bumper_right"]
+position = Vector2(72, 0)
+shape = SubResource("RectangleShape2D_o7tti")
+disabled = true
+
+[node name="bumper_left" type="Area2D" parent="bumpers" groups=["bum_left"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bumpers/bumper_left"]
+position = Vector2(-72, 0)
+shape = SubResource("RectangleShape2D_o7tti")
+disabled = true
+
+[node name="energizers" type="Node2D" parent="."]
+
+[node name="energizer_down" type="Area2D" parent="energizers" groups=["generator"]]
+position = Vector2(0, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="energizers/energizer_down"]
+position = Vector2(0, 47)
+shape = SubResource("RectangleShape2D_b8es0")
+
+[node name="energizer_up" type="Area2D" parent="energizers" groups=["generator"]]
+position = Vector2(0, -64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="energizers/energizer_up"]
+position = Vector2(0, -47)
+shape = SubResource("RectangleShape2D_b8es0")
+
+[node name="energizer_right" type="Area2D" parent="energizers" groups=["generator"]]
+position = Vector2(64, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="energizers/energizer_right"]
+position = Vector2(47, 0)
+shape = SubResource("RectangleShape2D_sr02u")
+
+[node name="energizer_left" type="Area2D" parent="energizers" groups=["generator"]]
+position = Vector2(-64, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="energizers/energizer_left"]
+position = Vector2(-47, 0)
+shape = SubResource("RectangleShape2D_sr02u")
